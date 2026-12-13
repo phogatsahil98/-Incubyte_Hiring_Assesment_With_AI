@@ -1,0 +1,3 @@
+const API=import.meta.env.VITE_API_URL||'http://localhost:4000/api';
+export const getToken=()=>localStorage.getItem('token');
+export async function api<T=any>(path:string,options:RequestInit={}):Promise<T>{const headers:Record<string,string>={'Content-Type':'application/json',...(options.headers as any)};const token=getToken();if(token)headers.Authorization=`Bearer ${token}`;const response=await fetch(`${API}${path}`,{...options,headers});if(response.status===204)return undefined as T;const data=await response.json().catch(()=>({error:'Unexpected server response'}));if(!response.ok)throw new Error(data.error||'Request failed');return data as T;}

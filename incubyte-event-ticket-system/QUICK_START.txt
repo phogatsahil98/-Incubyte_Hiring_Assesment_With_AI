@@ -1,0 +1,23 @@
+ENCORE — QUICK START
+
+1) Extract this folder and open it in VS Code.
+2) Terminal 1:
+   cd backend
+   npm install
+   Copy-Item .env.example .env   (PowerShell)
+   # Edit .env and set JWT_SECRET, ADMIN_EMAIL and ADMIN_PASSWORD.
+   npm run dev
+3) Terminal 2:
+   cd frontend
+   npm install
+   npm run dev
+4) Open http://localhost:5173
+5) Admin credentials are the values in backend/.env.
+6) Run backend tests:
+   cd backend
+   npm test
+7) Build checks:
+   cd backend && npm run build
+   cd frontend && npm run build
+
+Important: dependency installation and automated test/build execution could not be completed in the packaging environment because npm registry access timed out. Run these commands on your machine and update docs/TEST_REPORT.md with the actual results. Add genuine screenshots and the complete unedited AI chat export(s) to screenshots/ and prompts/ before submission.
