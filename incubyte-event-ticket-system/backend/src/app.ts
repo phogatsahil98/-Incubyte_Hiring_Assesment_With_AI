@@ -66,7 +66,14 @@ app.put('/api/events/:id', authenticate, adminOnly, (req,res) => {
  catch(e:any){if(e.code==='SQLITE_CONSTRAINT_UNIQUE')return res.status(409).json({error:'Event code already exists'});throw e;}
 });
 app.delete('/api/events/:id', authenticate, adminOnly, (req,res) => {
- const id=Number(req.params.id); const result=db.prepare('DELETE FROM events WHERE id=?').run(id); if(!result.changes)return res.status(404).json({error:'Event not found'});res.status(204).send();
+ const id=Number(req.params.id);
+ if(!Number.isInteger(id)||id<1)return res.status(400).json({error:'Invalid event id'});
+ const event=db.prepare('SELECT id FROM events WHERE id=?').get(id);
+ if(!event)return res.status(404).json({error:'Event not found'});
+ const bookings=db.prepare('SELECT COUNT(*) AS count FROM bookings WHERE event_id=?').get(id) as {count:number};
+ if(bookings.count>0)return res.status(409).json({error:'Cannot delete an event with booking history. Preserve the event record instead.'});
+ db.prepare('DELETE FROM events WHERE id=?').run(id);
+ return res.status(204).send();
 });
 
 // A single SQLite transaction makes the seat check, decrement and booking insert atomic.

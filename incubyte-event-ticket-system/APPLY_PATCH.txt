@@ -1,0 +1,30 @@
+INCUBYTE ADMIN DASHBOARD + SEARCH UPDATE
+
+Extract this ZIP directly into your existing incubyte-event-ticket-system project root and choose Replace/Overwrite when Windows asks. The archive uses the same root-relative folders and does not include node_modules or your .env/database files.
+
+Files updated:
+- frontend/src/App.tsx
+- frontend/src/style.css
+- backend/src/app.ts
+- backend/tests/api.test.ts
+- README.md
+- docs/TEST_REPORT.md
+
+What changed:
+- Event discovery now searches through the backend API and supports combined name/venue/category, category, date range, minimum price and maximum price filters.
+- Admin actions use an in-app event editor and an in-app add-seats form instead of browser prompts.
+- Admin overview displays upcoming event count, available seats and sold-out count.
+- Delete events without bookings as before. An event with booking history now returns HTTP 409 rather than causing an unhandled SQLite foreign-key error; this preserves booking records.
+- Added automated tests for event updates, duplicate event-code updates, admin deletion and preserving events with booking history.
+
+Dependency note: ensure backend/package.json includes @types/bcryptjs. If not, run from backend:
+
+npm install --save-dev @types/bcryptjs@2.4.6
+
+Verification after extracting:
+1. In backend: npm test (the original 13 tests passed previously; 3 additional tests now need a fresh run).
+2. In backend: npm run build.
+3. In frontend: npm run build.
+4. Run both apps and verify search filters plus admin create/edit/add-seats/delete.
+
+The new tests and production builds are not marked as passed until you run them locally.

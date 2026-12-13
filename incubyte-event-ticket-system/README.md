@@ -43,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. The frontend calls `http://localhost:4000/api` by default. To change it, create `frontend/.env` with `VITE_API_URL=http://localhost:4000/api`.
+Open `http://localhost:5173`. The frontend calls `http://localhost:4000/api` by default. Event discovery supports combined filters for event name/venue/category, category, date range and ticket-price range. The admin event-management screen supports create, edit, delete and adding seats. To change the API URL, create `frontend/.env` with `VITE_API_URL=http://localhost:4000/api`.
 
 ### Admin login
 
@@ -93,6 +93,7 @@ Search query parameters: `q` (name, venue or category), `category`, `from`, `to`
 5. Cancellation is restricted to the booking owner and is allowed only before the event starts. It marks the booking `cancelled`, restores seats and cannot be repeated.
 6. Booking/cancellation use SQLite transactions to prevent partial updates.
 7. Admin routes are protected by role-based middleware. Passwords are stored as bcrypt hashes.
+8. Events with existing booking records cannot be deleted; the API returns HTTP 409 to preserve booking history. Events without bookings can be deleted by an admin.
 
 ## Tests
 
@@ -101,7 +102,7 @@ cd backend
 npm test
 ```
 
-The automated API suite covers authentication, role protection, duplicate event codes, event search, valid booking, invalid ticket quantities, seat availability, booking history, cancellation, ownership and admin seat additions. Vitest writes a coverage report to `backend/coverage/`.
+The automated API suite covers authentication, role protection, event creation/update/deletion, duplicate event codes, event search, valid booking, invalid ticket quantities, seat availability, booking history, cancellation, ownership and admin seat additions. Events with booking history are retained; deletion returns HTTP 409 to avoid removing booking records. Vitest writes a coverage report to `backend/coverage/`.
 
 See [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) for the execution record. Run the suite in your environment and update the report with the actual output before submission; do not claim tests passed unless you have run them.
 
@@ -145,3 +146,15 @@ Example:
 git add .
 git commit -m "feat: implement event booking workflow" -m "Add transactional booking, cancellation and API tests." -m "Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
 ```
+
+Use truthful commit messages. Do not manufacture a historical TDD sequence after the implementation has already been generated. If you continue development, write a failing test first, implement the behaviour, then refactor and commit those real steps separately.
+
+## Before submission
+
+- [ ] Run backend tests and retain the actual test output/report.
+- [ ] Run `npm run build` in backend and frontend.
+- [ ] Manually test registration, login, booking, cancellation and admin operations.
+- [ ] Add genuine application screenshots under `screenshots/` and update this README.
+- [ ] Put the complete, unedited ChatGPT conversation export(s) in `prompts/`. Do not submit a summary in place of the original history. Redact only credentials, personal information and local file paths as allowed by the assessment.
+- [ ] Replace the sample admin password and JWT secret; never commit `.env` or database files containing real user data.
+- [ ] Create a new public repository, push the project and verify the link, or create and verify a Git bundle.

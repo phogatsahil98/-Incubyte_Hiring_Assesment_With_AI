@@ -4,32 +4,43 @@
 **Framework:** Vitest + Supertest  
 **Test file:** `backend/tests/api.test.ts`
 
-## Coverage intent
+## Last verified backend test execution
 
-| Area | Scenarios |
-|---|---|
-| Authentication | Duplicate registration; invalid login; protected route |
-| Authorization | User blocked from admin event creation and seat additions |
-| Events | Duplicate event code; search by name/category |
-| Booking | Successful booking; total-price snapshot; seat decrement |
-| Validation | Zero, fractional and over-capacity ticket counts rejected without seat mutation |
-| Booking history | Current user's booking list |
-| Cancellation | Successful cancellation; seat restoration; repeat cancellation rejected |
-| Ownership | Another user cannot cancel the booking |
+The original backend suite was run locally on Windows with the following result before the additional update/delete cases in the current patch were added:
 
-## Execution record
+```text
+Test Files  1 passed (1)
+Tests       13 passed (13)
+Duration    17.53s
 
-This file is a report template until the commands below have been run in the target environment. Record the real date, command output, test count, pass/fail count and coverage here. Do not mark the suite as passing based only on the presence of test source files.
+Coverage:
+All files  Statements 69.81%  Branches 54.19%  Functions 76%  Lines 85.43%
+app.ts     Statements 70.16%  Branches 56.75%  Functions 75%  Lines 88.75%
+auth.ts    Statements 88.23%  Branches 75%     Functions 100% Lines 91.66%
+db.ts      Statements 42.85%  Branches 16.66%  Functions 0%   Lines 54.54%
+```
 
-```bash
+Command:
+
+```powershell
 cd backend
-npm install
 npm test
 ```
 
-## Result
+## New tests added in this update — execution pending
 
-- Status: Not yet executed in the delivery environment.
-- Test count: Fill from Vitest output.
-- Passed / failed: Fill from Vitest output.
-- Coverage: Fill from Vitest output and `backend/coverage/index.html`.
+- Admin can update an event; non-admin update is rejected.
+- Updating an event to a duplicate event code is rejected.
+- Admin can delete an event with no booking history; non-admin deletion is rejected.
+- Deleting an event with booking history is rejected with HTTP 409 so booking records are preserved.
+
+Rerun `npm test` and replace the test count and coverage above with the latest actual output before submission.
+
+## Remaining verification
+
+- Backend TypeScript production build: rerun after adding the `@types/bcryptjs` development dependency.
+- Frontend production build: run `npm run build` in `frontend`.
+- Manually verify all frontend search filters and admin edit/delete/add-seat controls after integrating the updated files.
+
+Do not mark these remaining items complete until the commands and manual checks have actually passed in the target environment.
+
